@@ -71,7 +71,7 @@ build-frontend = {name="build", args=["--verbose"]}
 enable = "pypy cpython-prerelease graalpy"
 before-all = "bash scripts/cibw_before_all.sh"
 test-extras = "tests"
-test-command = """pytest {package}/test && \
+test-command = """pytest -vs {package}/test && \
                   python {package}/test_cython/runtests.py"""
 repair-wheel-command = """bash scripts/cibw_repair_wheel_command.sh \
                           {dest_dir} {wheel}"""
