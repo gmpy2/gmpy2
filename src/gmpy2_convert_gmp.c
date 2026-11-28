@@ -961,9 +961,17 @@ GMPy_MPQ_From_Fraction(PyObject* obj, CTXT_Object *context)
 
     num = PyObject_GetAttrString(obj, "numerator");
     den = PyObject_GetAttrString(obj, "denominator");
-    if (!num || !PyLong_Check(num) || !den || !PyLong_Check(den)) {
-        SYSTEM_ERROR("Object does not appear to be Fraction");
-        goto error;
+    if (num) {
+        Py_SETREF(num, PyNumber_Index(num));
+    }
+    if (!num) {
+        goto error; /* LCOV_EXCL_LINE */
+    }
+    if (den) {
+        Py_SETREF(den, PyNumber_Index(den));
+    }
+    if (!den) {
+        goto error; /* LCOV_EXCL_LINE */
     }
     if (mpz_set_PyLong(mpq_numref(result->q), num)) {
         /* LCOV_EXCL_START */
