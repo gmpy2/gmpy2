@@ -162,6 +162,7 @@ def test_mpfr_create():
     assert mpfr(Fraction(0,1)) == mpfr('0.0')
     assert mpfr(Fraction(0,-1)) == mpfr('0.0')
     assert mpfr(Fraction(1,2)) == mpfr('0.5')
+    assert mpfr(Fraction(mpz(1),mpz(2))) == mpfr('0.5')  # issue 733
     assert mpfr(-1) == mpfr('-1.0')
     assert mpfr(12345678901234567890) == mpfr('1.2345678901234567e+19')
     assert mpfr(mpz(12345678901234567890)) == mpfr('1.2345678901234567e+19')

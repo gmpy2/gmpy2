@@ -730,3 +730,7 @@ def test_mpq_signatures():
         a = getattr(cls, f)
         if callable(a) and f != '__class__':
             _ = inspect.signature(a)  # not raises
+
+
+def test_issue_733():
+    assert mpq(Fraction(mpz(1), mpz(2))) == mpq(1, 2)
