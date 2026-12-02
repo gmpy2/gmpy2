@@ -22,6 +22,10 @@ systed-wide with::
 
     sudo apt install libgmp-dev libmpfr-dev libmpc-dev
 
+On openSUSE, use::
+
+    sudo zypper install gmp-devel mpfr-devel mpc-devel
+
 .. tip::
 
     On Windows we recommend using `MSYS2 <https://www.msys2.org/>`_ to build
